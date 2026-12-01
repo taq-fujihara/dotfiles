@@ -22,7 +22,8 @@
   "skillProfiles": {
     "_default": {
       "skills": [
-        "gh-stack"
+        "gh-stack",
+        "ponytail"
       ]
     },
     "drawing": {
