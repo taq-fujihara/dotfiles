@@ -67,6 +67,8 @@ remove_obsolete_link .gitignore
 create_link xkb .xkb
 create_link config/bat/config .config/bat/config
 create_link config/containers/container.conf .config/containers/container.conf
+create_link config/containers/policy.json .config/containers/policy.json
+create_link config/containers/registries.conf .config/containers/registries.conf
 create_link config/bottom/bottom.toml .config/bottom/bottom.toml
 create_link config/docker/daemon.json .config/docker/daemon.json
 create_link config/eza/theme.yml .config/eza/theme.yml
