@@ -133,6 +133,21 @@ return {
     },
     handlers = {
       basedpyright = false, -- disable basedpyright since I'm trying "ty" now!
+      oxfmt = function(server)
+        local default_cmd = vim.lsp.config[server].cmd
+
+        vim.lsp.config(server, {
+          cmd = function(dispatchers, config)
+            local root_dir = config.root_dir
+            if root_dir and vim.fn.filereadable(vim.fs.joinpath(root_dir, "vite.config.ts")) == 1 then
+              return vim.lsp.rpc.start({ "vp", "fmt", "--lsp" }, dispatchers, { cwd = root_dir })
+            end
+
+            return default_cmd(dispatchers, config)
+          end,
+        })
+        vim.lsp.enable(server)
+      end,
     },
   },
 }
