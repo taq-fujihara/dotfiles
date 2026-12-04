@@ -4,7 +4,7 @@ function rex_scrollback_picker -d "Copy or insert a scrollback match" -a source_
         return 2
     end
 
-    set -l max_lines 5000
+    set -l max_lines 1000
     set -l matches (rex capture -b "$source_block" --trim --unwrap | tail -n "$max_lines" | LC_ALL=C awk '
 function ipv4(value, parts, n, i) {
     n = split(value, parts, ".")
