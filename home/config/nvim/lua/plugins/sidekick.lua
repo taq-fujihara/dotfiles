@@ -4,7 +4,7 @@ return {
     cli = {
       mux = {
         backend = "herdr",
-        enabled = vim.env.HERDR_ENV == "1",
+        enabled = vim.env.HERDR_ENV == "1" and not vim.env.REX_BLOCK,
       },
       win = {
         layout = "left",
@@ -15,6 +15,8 @@ return {
     },
   },
   config = function(_, opts)
+    require("sidekick_rex").setup()
+
     local Herdr = {}
     Herdr.__index = Herdr
     Herdr.priority = 50
