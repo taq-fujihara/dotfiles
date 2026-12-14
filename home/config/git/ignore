@@ -7,3 +7,4 @@ deno.local.json
 
 # local workspace
 .dev-local/
+.jj-workspaces/
