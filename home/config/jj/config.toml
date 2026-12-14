@@ -46,7 +46,6 @@ if(commit.root(),
     ),
     concat(
       format_short_commit_header(commit) ++ "\n",
-      "\n",
       separate(" ",
         if(commit.empty(), empty_commit_marker),
         if(commit.description(),
