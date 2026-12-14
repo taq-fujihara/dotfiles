@@ -116,6 +116,14 @@ return {
             end,
             desc = "Turbo Stdout",
           },
+          -- Multicursor
+          ["<Leader>Q"] = {
+            function()
+              local ns = vim.api.nvim_create_namespace "nvim.multicursor"
+              vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+            end,
+            desc = "Clear multicursors",
+          },
           -- Misc
           ["<Leader>m"] = { desc = " Markdown" },
           ["<Leader>ms"] = { ":MkSlidesToggle<CR>", desc = "MkSlides Toggle" },
