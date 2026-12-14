@@ -120,12 +120,21 @@ return {
       if ok then session.register("herdr", Herdr) end
     end
 
+    if (vim.env.HC_TERMINAL_ID or "") ~= "" then
+      local mux = opts.cli.mux
+      mux.enabled = not vim.env.REX_BLOCK and vim.fn.executable "herdr-core" == 1
+      if mux.enabled then
+        mux.backend = "herdr-app"
+        require("sidekick.cli.session").register(mux.backend, require "sidekick_herdr_app")
+      end
+    end
+
     -- Validation runs inside vim.schedule() in Config.setup() —
     -- patch must stay active until that async callback fires.
     local config = require "sidekick.config"
     local _validate = config.validate
     config.validate = function(key, t)
-      if key == "cli.mux.backend" then t = vim.list_extend(vim.deepcopy(t), { "herdr" }) end
+      if key == "cli.mux.backend" then t = vim.list_extend(vim.deepcopy(t), { "herdr", "herdr-app" }) end
       return _validate(key, t)
     end
     require("sidekick").setup(opts)
