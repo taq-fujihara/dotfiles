@@ -1,19 +1,5 @@
 return {
   {
-    "wallpants/github-preview.nvim",
-    cmd = { "GithubPreviewToggle" },
-    keys = {
-      { "<Leader>mp", ":GithubPreviewToggle<CR>", desc = "Toggle Markdown Preview" },
-    },
-    opts = {
-      cursor_line = {
-        disable = false,
-        color = "#c86414",
-        opacity = 0.1,
-      },
-    },
-  },
-  {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     ft = { "markdown" },
@@ -83,5 +69,13 @@ return {
         preset = "round",
       },
     },
+  },
+  {
+    "ywsrock/nvim-md-preview",
+    build = ":MdPreviewInstall",
+    keys = {
+      { "<Leader>mp", ":MarkdownPreview<CR>", desc = "Preview Markdown" },
+    },
+    config = function() require("md_preview").setup {} end,
   },
 }
