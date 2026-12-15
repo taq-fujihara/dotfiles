@@ -1,3 +1,51 @@
+local job_id = nil
+
+local function start()
+  if job_id then
+    vim.notify "MkSlides is already running"
+    return
+  end
+
+  local id = vim.fn.jobstart({
+    "mkslides",
+    "serve",
+    vim.fn.expand "%:p",
+    "--open",
+  }, {
+    detach = false,
+    on_exit = function(id)
+      if job_id == id then job_id = nil end
+    end,
+  })
+
+  if id > 0 then
+    job_id = id
+    vim.notify("MkSlides started", vim.log.levels.INFO)
+  else
+    vim.notify("Failed to start MkSlides", vim.log.levels.ERROR)
+  end
+end
+
+local function stop()
+  if job_id then
+    vim.fn.jobstop(job_id)
+    job_id = nil
+    vim.notify("MkSlides stopped", vim.log.levels.INFO)
+  else
+    vim.notify("MkSlides is not running", vim.log.levels.ERROR)
+  end
+end
+
+vim.api.nvim_create_user_command("MkSlidesStart", start, {})
+vim.api.nvim_create_user_command("MkSlidesStop", stop, {})
+vim.api.nvim_create_user_command("MkSlidesToggle", function()
+  if job_id then
+    stop()
+  else
+    start()
+  end
+end, {})
+
 return {
   {
     "MeanderingProgrammer/render-markdown.nvim",

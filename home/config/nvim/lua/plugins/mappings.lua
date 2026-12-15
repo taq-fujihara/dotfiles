@@ -118,6 +118,7 @@ return {
           },
           -- Misc
           ["<Leader>m"] = { desc = " Markdown" },
+          ["<Leader>ms"] = { ":MkSlidesToggle<CR>", desc = "MkSlides Toggle" },
         },
         i = {},
         v = {
