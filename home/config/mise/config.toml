@@ -53,3 +53,17 @@ npm.package_manager = "bun"
 idiomatic_version_file_enable_tools = ["node", "python"]
 disable_backends = ["asdf"]
 lockfile = true
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+path = "skills/gh-stack"
+frontmatter_remove = ["license"]
+
+[skills.ponytail]
+source = "github:DietrichGebert/ponytail"
+path = "skills/*"
+frontmatter_remove = ["license"]
+
+[skills.herdr]
+source = "github:herdrdev/herdr"
+path = "skills/herdr"
