@@ -65,6 +65,7 @@ echo '*' > $BACKUP_ROOT/.gitignore
 remove_obsolete_link .gitconfig
 remove_obsolete_link .gitignore
 create_link xkb .xkb
+create_link agents/skills/jujutsu/SKILL.md .agents/skills/jujutsu/SKILL.md
 create_link config/bat/config .config/bat/config
 create_link config/containers/container.conf .config/containers/container.conf
 create_link config/containers/policy.json .config/containers/policy.json
