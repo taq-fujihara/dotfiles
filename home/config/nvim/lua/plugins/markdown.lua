@@ -6,10 +6,13 @@ local function start()
     return
   end
 
+  local addr = "127.0.0.1:18473"
   local id = vim.fn.jobstart({
     "mkslides",
     "serve",
     vim.fn.expand "%:p",
+    "--dev-addr",
+    addr,
     "--open",
   }, {
     detach = false,
@@ -20,7 +23,7 @@ local function start()
 
   if id > 0 then
     job_id = id
-    vim.notify("MkSlides started", vim.log.levels.INFO)
+    vim.notify("MkSlides started on " .. addr, vim.log.levels.INFO)
   else
     vim.notify("Failed to start MkSlides", vim.log.levels.ERROR)
   end
